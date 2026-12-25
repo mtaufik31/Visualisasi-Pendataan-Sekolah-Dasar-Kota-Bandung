@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="id">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Data Pendidikan • SD Kota Bandung</title>
+<link rel="stylesheet" href="leaflet.css">
+<link rel="stylesheet" href="style.css">
+<header>
+    <div class="wrap top">
+        <a class="brand" href="#ringkasan"><i data-icon="school"></i><div>Bandung<span>Edu</span><small>DATA PENDIDIKAN</small></div></a>
+        <nav><a href="#ringkasan">Ringkasan</a><a href="#tren">Jumlah</a><a href="#wilayah">Wilayah</a><a href="#persen">Persentase</a><a href="#peta">Peta Sekolah</a></nav>
+        <button id="download"><i data-icon="download"></i>Unduh CSV</button></div>
+</header>
+<section id="ringkasan">
+    <div class="wrap hero">
+        <div class="eyebrow">STATISTIK PENDIDIKAN</div>
+        <h1>Sekolah Dasar Kota Bandung</h1>
+        <div class="filters"><label><i data-icon="calendar"></i><select id="year" aria-label="Tahun ajaran"><option value="">Semua tahun ajaran</option></select></label>
+            <label><i data-icon="pin"></i><select id="district" aria-label="Kecamatan"><option value="">Semua kecamatan</option></select></label>
+            <button id="reset"><i data-icon="reset"></i>Reset</button></div>
+    </div>
+</section>
+<main class="wrap">
+    <div id="cards" aria-live="polite"></div>
+    <div class="grid duo" id="tren">
+        <article>
+            <h2>Duel Negeri dan Swasta</h2>
+            <p>Jumlah catatan menurut status sekolah</p>
+            <div class="tree" id="status"></div>
+        </article>
+        <article>
+            <h2>Pasang Surut Pendataan SD</h2>
+            <p>Jumlah catatan menurut semester</p>
+            <div class="tree" id="waktu"></div>
+        </article>
+    </div>
+    <div class="grid" id="wilayah"></div>
+    <div id="persen">
+        <h2>Wajah SD Kota Bandung dalam persentase</h2>
+        <div id="summary"></div>
+        <div class="grid duo" id="pies"></div>
+    </div>
+    <div class="grid" style="grid-template-columns:1fr">
+        <article>
+            <div class="row">
+                <h2>Tren pendataan SD</h2>
+                <div class="toggle"><button aria-pressed="true">Jumlah</button><button aria-pressed="false">Persentase</button></div>
+            </div>
+            <p id="caption"></p>
+            <div id="chart"></div>
+        </article>
+    </div>
+    <article id="peta">
+        <div class="row">
+            <h2>Peta sebaran sekolah</h2><input type="search" id="query" placeholder="Cari sekolah atau NPSN" aria-label="Cari sekolah atau NPSN"></div>
+        <p id="count"></p>
+        <div class="tools"><button id="fit">Titik sekolah</button><button id="java">Pulau Jawa</button><button id="indo">Indonesia</button><label><input type="checkbox" id="street" checked>Peta jalan daring</label><small id="notice" role="status"></small></div>
+        <div class="mapgrid">
+            <div id="map" aria-label="Peta sekolah, gunakan tombol plus dan minus untuk zoom"></div>
+            <div class="side"><button id="inset" aria-label="Lihat Pulau Jawa"></button>
+                <div id="list"></div>
+            </div>
+        </div>
+    </article>
+</main>
+<div id="tip" role="tooltip" hidden></div>
+<footer>
+    <div class="wrap"><strong>BandungEdu</strong>
+        <p>Sumber data • Dataset ETL Kelompok 5, tahun ajaran 2020/2021–2023/2024</p>
+        Kaiza Tarina Rahayu &amp; Muhammad Taufik Budiman <a href="#ringkasan">Kembali ke atas ↑</a></div>
+</footer>
+<script src="leaflet.js"></script>
+<script src="geo.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+</html>
