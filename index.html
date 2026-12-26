@@ -1,77 +1,134 @@
 <!doctype html>
 <html lang="id">
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Data Pendidikan • SD Kota Bandung</title>
-<link rel="stylesheet" href="leaflet.css">
-<link rel="stylesheet" href="style.css">
-<header>
-    <div class="wrap top">
-        <a class="brand" href="#ringkasan"><i data-icon="school"></i><div>Bandung<span>Edu</span><small>DATA PENDIDIKAN</small></div></a>
-        <nav><a href="#ringkasan">Ringkasan</a><a href="#tren">Jumlah</a><a href="#wilayah">Wilayah</a><a href="#persen">Persentase</a><a href="#peta">Peta Sekolah</a></nav>
-        <button id="download"><i data-icon="download"></i>Unduh CSV</button></div>
-</header>
-<section id="ringkasan">
-    <div class="wrap hero">
-        <div class="eyebrow">STATISTIK PENDIDIKAN</div>
-        <h1>Sekolah Dasar Kota Bandung</h1>
-        <div class="filters"><label><i data-icon="calendar"></i><select id="year" aria-label="Tahun ajaran"><option value="">Semua tahun ajaran</option></select></label>
-            <label><i data-icon="pin"></i><select id="district" aria-label="Kecamatan"><option value="">Semua kecamatan</option></select></label>
-            <button id="reset"><i data-icon="reset"></i>Reset</button></div>
-    </div>
-</section>
-<main class="wrap">
-    <div id="cards" aria-live="polite"></div>
-    <div class="grid duo" id="tren">
-        <article>
-            <h2>Duel Negeri dan Swasta</h2>
-            <p>Jumlah catatan menurut status sekolah</p>
-            <div class="tree" id="status"></div>
-        </article>
-        <article>
-            <h2>Pasang Surut Pendataan SD</h2>
-            <p>Jumlah catatan menurut semester</p>
-            <div class="tree" id="waktu"></div>
-        </article>
-    </div>
-    <div class="grid" id="wilayah"></div>
-    <div id="persen">
-        <h2>Wajah SD Kota Bandung dalam persentase</h2>
-        <div id="summary"></div>
-        <div class="grid duo" id="pies"></div>
-    </div>
-    <div class="grid" style="grid-template-columns:1fr">
-        <article>
-            <div class="row">
-                <h2>Tren pendataan SD</h2>
-                <div class="toggle"><button aria-pressed="true">Jumlah</button><button aria-pressed="false">Persentase</button></div>
-            </div>
-            <p id="caption"></p>
-            <div id="chart"></div>
-        </article>
-    </div>
-    <article id="peta">
-        <div class="row">
-            <h2>Peta sebaran sekolah</h2><input type="search" id="query" placeholder="Cari sekolah atau NPSN" aria-label="Cari sekolah atau NPSN"></div>
-        <p id="count"></p>
-        <div class="tools"><button id="fit">Titik sekolah</button><button id="java">Pulau Jawa</button><button id="indo">Indonesia</button><label><input type="checkbox" id="street" checked>Peta jalan daring</label><small id="notice" role="status"></small></div>
-        <div class="mapgrid">
-            <div id="map" aria-label="Peta sekolah, gunakan tombol plus dan minus untuk zoom"></div>
-            <div class="side"><button id="inset" aria-label="Lihat Pulau Jawa"></button>
-                <div id="list"></div>
-            </div>
-        </div>
-    </article>
-</main>
-<div id="tip" role="tooltip" hidden></div>
-<footer>
-    <div class="wrap"><strong>BandungEdu</strong>
-        <p>Sumber data • Dataset ETL Kelompok 5, tahun ajaran 2020/2021–2023/2024</p>
-        Kaiza Tarina Rahayu &amp; Muhammad Taufik Budiman <a href="#ringkasan">Kembali ke atas ↑</a></div>
-</footer>
-<script src="leaflet.js"></script>
-<script src="geo.js"></script>
-<script src="data.js"></script>
-<script src="app.js"></script>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EduBandung · Sekolah Dasar Kota Bandung</title>
+  <link rel="icon" href="logo.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="sprites" aria-hidden="true" width="0" height="0" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+<defs>
+ <g id="latar" stroke="none"><circle cx="62" cy="43" r="32" fill="#fff2db"/><circle cx="87" cy="16" r="5" fill="#f4d166"/><circle cx="23" cy="22" r="2.5" fill="#f6ba75"/><path d="M7 72q-1-13 12-12 1-10 11-7l18 19m23 0q0-15 12-13 9-16 16 0 10 0 10 13" fill="#f9ce83"/><ellipse cx="57" cy="73" rx="51" ry="3.7" fill="#f8e0bf"/></g>
+ <g id="pohon"><path d="M0 0v-14" stroke="#8e3622"/><path d="M0-7C-11-7-6-26 0-27S11-7 0-7Z" fill="#de6e30"/><path d="M0-5v-12" stroke="#9e3a26"/></g>
+ <g id="rumah"><path fill="#ffdfa1" d="M2 17h40v24H2z"/><path fill="#fff8e9" d="M2 17 15 4l13 13v24H2z"/><path fill="#eb8333" d="M15 3h18l12 15H28z"/><path d="m0 18 15-15 15 15" fill="none" stroke-width="3"/><path fill="#aa4424" d="M11 41V27h8v14z"/><path d="M32 23h6v7h-6z" fill="#fff1c0"/></g>
+</defs>
+<symbol id="art-school" viewBox="0 0 116 84">
+<use xlink:href="#latar"/><g stroke="#983720" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+ <path fill="#fff3d6" d="M23 44h70v28H23z"/>
+ <path d="m19 46 8-13h62l8 13Z" fill="#f4a034"/>
+ <path d="M58 27V6m0 2q4-3 9-1t9 0v10q-4 2-9 0t-9 1z" fill="#bc4524"/>
+ <path fill="#ffe2a5" d="M40 40 58 26l18 14v32H40z"/>
+ <path d="m36 42 22-19 22 19-3 3-19-16-19 16Z" fill="#de6230"/>
+ <circle cx="58" cy="42" r="5" fill="#fff"/><path d="M58 39v3l2 1"/>
+ <path d="M51 72V55h14v17m-7-17v17" fill="#be5227"/>
+ <path d="M29 52h5v7h-5zm53 0h5v7h-5z" fill="#f4d166"/>
+ <use xlink:href="#pohon" x="18" y="72"/><use xlink:href="#pohon" x="98" y="72"/><path d="M9 72h98"/>
+</g></symbol>
+<symbol id="art-notes" viewBox="0 0 116 84">
+<use xlink:href="#latar"/>
+<g stroke="#9e3a26" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#f5bc52" d="M31 24 79 12l12 52-49 10Z"/>
+<rect x="28" y="18" width="51" height="54" rx="4" fill="#ee8736"/>
+<rect x="33" y="21" width="41" height="46" rx="1.5" fill="#fffaf0"/>
+<path fill="#ffd878" d="M43 25v-8h6a5 5 0 1 1 10 0h6v8Z"/>
+<path d="m39 34 2 2 4-5m-6 13 2 2 4-5m-6 13 2 2 4-5M50 34h17M50 44h13M50 54h9"/>
+<path d="m61 53 24-28 7 6-24 28-10 4Z" fill="#f4d166"/>
+<path d="m85 25 4-5 7 6-4 5z" fill="#c65c34"/><path d="m61 53 7 6-10 4Z" fill="#ffefbc"/>
+<path d="M19 72h78"/>
+</g></symbol>
+<symbol id="art-district" viewBox="0 0 116 84">
+<use xlink:href="#latar"/>
+<g stroke="#983a23" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<path fill="#fff0c7" d="m15 72 10-38 19-6 26 7 20-7 11 38-27 9-32-9z"/>
+<path fill="#f5b553" d="m44 28 26 7 4 40-32-9z"/>
+<path d="m25 48 14 8 20-6 13 7 20-8M30 67l4-12m42-2 8-19" fill="none" stroke="#fffaf2" stroke-width="4"/>
+<path d="M58 54S40 37 40 25a18 18 0 0 1 36 0c0 13-18 29-18 29Z" fill="#e76d2a"/>
+<circle cx="58" cy="25" r="7" fill="#fff1cb"/>
+<path d="M60 61q10 5 22-4" stroke-dasharray="2 4" fill="none"/>
+</g></symbol>
+<symbol id="art-village" viewBox="0 0 116 84">
+<use xlink:href="#latar"/>
+<g stroke="#993c24" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">
+<use xlink:href="#pohon" x="94" y="61"/>
+<use xlink:href="#rumah" x="50" y="14"/><use xlink:href="#rumah" x="19" y="31"/>
+<use xlink:href="#pohon" x="15" y="72"/>
+<g transform="translate(64 38) scale(.84)"><use xlink:href="#rumah"/></g><path d="M9 72h98"/>
+</g></symbol>
+</svg>
 
+<header>
+  <div class="wrap mast">
+    <a class="brand" href="#dashboard" aria-label="EduBandung, kembali ke atas"><img src="logo.svg" width="39" height="39" alt="">Edu<span>Bandung</span></a>
+    <nav class="nav" aria-label="Menu utama">
+      <a href="#dashboard" id="home" aria-current="page"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>Dashboard</a>
+      <a href="#peta" data-target="peta"><svg viewBox="0 0 24 24"><path d="M20 10q0 5-8 12-8-7-8-12a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg>Peta Sekolah</a>
+      <a href="#kecamatan" data-target="kecamatan"><svg viewBox="0 0 24 24"><path d="m2 5 7-2 6 2 7-2v16l-7 2-6-2-7 2zM9 3v16m6 2V5"/></svg>Wilayah</a>
+      <a href="#status" data-target="status"><svg viewBox="0 0 24 24"><rect x="3" y="11" width="4" height="10" rx="1"/><rect x="10" y="3" width="4" height="18" rx="1"/><rect x="17" y="7" width="4" height="14" rx="1"/></svg>Status &amp; Semester</a>
+    </nav>
+    <button id="help" aria-label="Panduan dashboard" title="Panduan"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 5 2q-2 1-2 3m0 3h.01"/></svg><span>Panduan</span></button>
+    <div class="team"><b>K5</b><span>Kelompok 5</span></div>
+  </div>
+</header>
+<main class="wrap" id="dashboard">
+  <section class="banner" aria-labelledby="title">
+    <div class="eyebrow">Dashboard Pendidikan</div>
+    <h1 id="title">Sekolah Dasar Kota Bandung</h1>
+    <div class="period"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18"/></svg><span id="range"></span></div>
+  </section>
+  <div class="toolbar">
+    <div class="tabs" role="group" aria-label="Tampilan">
+      <button aria-pressed="true" id="jumlah"><svg viewBox="0 0 24 24"><path d="M3 21h18M6 17v-7m6 7V3m6 14V7" stroke-width="2.5"/></svg>Jumlah</button>
+      <button aria-pressed="false" id="persentase"><svg viewBox="0 0 24 24"><path d="M10 3a9 9 0 1 0 11 11H10zM14 2v8h8a9 9 0 0 0-8-8Z"/></svg>Persentase</button>
+    </div>
+    <label class="search"><svg viewBox="0 0 24 24"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input type="search" aria-label="Cari sekolah atau NPSN" id="search" placeholder="Cari sekolah atau NPSN" maxlength="100" autocomplete="off"><kbd>/</kbd>
+    </label>
+    <div class="actions">
+      <label class="year"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 11h18M7 15h2m4 0h2"/></svg>
+        <select id="year" aria-label="Tahun ajaran"><option value="">Semua tahun ajaran</option></select>
+      </label>
+      <button id="toggle" aria-controls="filters" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M3 6h5m4 0h9M3 17h10m4 0h4"/><circle cx="10" cy="6" r="2.5"/><circle cx="15" cy="17" r="2.5"/></svg>Filter<span id="badge" hidden></span></button>
+      <button id="reset" title="Reset filter dan Top N" aria-label="Reset filter dan Top N"><svg viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></svg></button>
+    </div>
+  </div>
+  <section id="filters" hidden aria-label="Filter data">
+    <label>Kecamatan<select id="district"></select></label>
+    <label>Kelurahan<select id="village"></select></label>
+    <label>Status sekolah<select id="statusFilter"></select></label>
+    <label>Semester<select id="period"></select></label>
+  </section>
+  <div id="chips"></div>
+
+  <section class="kpis" aria-label="Indikator utama" aria-live="polite"></section>
+  <div id="message" role="status">Memuat data sekolah…</div>
+  <div id="charts"></div>
+  <noscript>Aktifkan JavaScript untuk melihat dashboard.</noscript>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong>EduBandung</strong><span id="source">Data sekolah dasar Kota Bandung</span></div>
+    <div>Kelompok 5 · Kaiza Tarina Rahayu &amp; Muhammad Taufik Budiman</div>
+    <a href="#dashboard">Kembali ke atas ↑</a>
+  </div>
+</footer>
+<dialog id="detail" aria-label="Grafik diperbesar"></dialog>
+<dialog id="guide" aria-labelledby="guideTitle">
+  <form method="dialog"><button aria-label="Tutup panduan">×</button></form>
+  <h2 id="guideTitle">Panduan dashboard</h2>
+  <p>Satu catatan mewakili satu NPSN dalam satu semester. Indikator SD unik menghitung setiap sekolah sekali selama periode terpilih.</p>
+  <p><b>Filter</b> berlaku untuk kedua tab. Klik batang, kotak, atau irisan pai untuk menyaring semua grafik. Hapus pilihan dengan ×. Reset juga mengembalikan batas awal tiap grafik.</p>
+  <p><b>Top N</b> memilih kategori dengan catatan terbanyak untuk satu grafik. Pilih Kustom untuk menentukan batas. Persentase pai dihitung dari kategori yang tampil. Indikator di atas memakai seluruh hasil filter.</p>
+  <p>Tekan <b>/</b> untuk mencari nama sekolah atau NPSN. Pilih <b>Daftar</b> pada peta untuk mencari titik lewat nama. Tombol panah diagonal memperluas grafik.</p>
+  <p><b>Peta sekolah</b> memakai rata-rata koordinat tiap sekolah per kelurahan dalam semester terpilih. Pilih titik atau nama sekolah untuk melihat rincian. Geser peta, gunakan tombol panah, atau tekan + dan −. Batas kota hanya untuk orientasi. Lapisan jalan memerlukan internet.</p>
+</dialog>
+<div role="tooltip" id="tip" hidden></div>
+<script src="data.js"></script>
+<script src="bandung.js"></script>
+<script src="model.js"></script>
+<script src="map.js"></script>
+<script src="charts.js"></script>
+<script src="app.js"></script>
+</body>
 </html>
