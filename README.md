@@ -1,49 +1,58 @@
-<h1 align="center">
-  <img src="logo.svg" width="50" alt=""><br>
-  EduBandung
-</h1>
+<p align="center">
+  <img src="bandung-senja.svg" width="100%" alt="Gedung Sate dan pegunungan Bandung saat senja">
+</p>
+
+<h1 align="center"><img src="logo.svg" width="36" alt=""> EduBandung</h1>
 
 <p align="center">
-  <strong>Dashboard Sekolah Dasar Kota Bandung</strong><br>
-  Proyek Data Warehouse · Kelompok 5 · Tahun ajaran 2020/2021–2023/2024
+  <strong>Visualisasi Pendataan Sekolah Dasar Kota Bandung</strong><br>
+  Proyek Akhir Praktikum Data Warehouse · Kelompok 5
 </p>
 
 <p align="center">
+  <a href="https://github.com/mtaufik31/Visualisasi-Pendataan-Sekolah-Dasar-Kota-Bandung/archive/refs/heads/master.zip"><strong>Unduh ZIP</strong></a> ·
   <a href="#cara-menjalankan">Cara menjalankan</a> ·
-  <a href="#fitur-dashboard">Fitur dashboard</a> ·
-  <a href="#jelajahi-cicendo">Jelajahi Cicendo</a> ·
-  <a href="#data-dan-perhitungan">Data dan perhitungan</a> ·
-  <a href="#panduan-teknis">Panduan teknis</a>
+  <a href="#fitur-dashboard">Fitur</a> ·
+  <a href="#jelajahi-cicendo">Contoh analisis</a> ·
+  <a href="#data-dan-perhitungan">Data</a> ·
+  <a href="#struktur-repositori">Berkas</a>
 </p>
 
-Di mana saja SD negeri dan swasta tersebar di Kota Bandung? Berapa sekolah yang tercatat di satu kecamatan pada semester tertentu? **EduBandung** menghubungkan peta, grafik, dan daftar sekolah agar kamu bisa menelusuri data dari tingkat kota hingga satu sekolah.
-
-<p align="center">
-  <a href="Pratinjau/Jumlah.png"><img src="Pratinjau/Jumlah.png" width="37%" alt="Tab Jumlah dengan peta, peringkat wilayah, dan catatan per semester"></a>
-  <a href="Pratinjau/Persentase.png"><img src="Pratinjau/Persentase.png" width="44%" alt="Tab Persentase dengan empat diagram lingkaran"></a>
-  <a href="Pratinjau/Ponsel.png"><img src="Pratinjau/Ponsel.png" width="15%" alt="Dashboard EduBandung di layar ponsel"></a>
-  <br>
-  <sub>Klik gambar untuk memperbesar tampilan Jumlah, Persentase, atau versi ponsel.</sub>
-</p>
+**EduBandung** adalah dashboard interaktif untuk menelusuri persebaran SD negeri dan swasta di Kota Bandung dari tahun ajaran **2020/2021 hingga 2023/2024**. Pilih satu semester untuk membandingkan jumlah sekolah antarkecamatan, lalu klik wilayah di grafik untuk melihat sekolahnya di peta.
 
 | Sekolah unik | Catatan | Kecamatan | Kelurahan | Semester |
 | :---: | :---: | :---: | :---: | :---: |
 | **475** | **3.716** | **30** | **138** | **8** |
 
+Satu sekolah bisa muncul di beberapa semester. **Sekolah unik** menghitung setiap NPSN satu kali, sedangkan **Total catatan** menghitung setiap semester saat sekolah itu tercatat.
+
 ## Cara menjalankan
 
-**Klik dua kali `index.html` di folder `Kelompok 5`** dan buka dengan Chrome atau Edge. Biarkan berkas JavaScript, CSS, dan SVG di folder yang sama. Jika kamu menerima [EduBandung-Laragon.zip](EduBandung-Laragon.zip), ekstrak seluruh isinya dulu, lalu buka `edubandung/index.html`.
+1. Di halaman repositori, pilih **Code → Download ZIP** atau [unduh langsung dari branch `master`](https://github.com/mtaufik31/Visualisasi-Pendataan-Sekolah-Dasar-Kota-Bandung/archive/refs/heads/master.zip).
+2. Ekstrak seluruh isi ZIP. Buka folder `Visualisasi-Pendataan-Sekolah-Dasar-Kota-Bandung-master`.
+3. Klik dua kali `index.html` untuk membukanya di Chrome atau Edge. Biarkan semua berkas JavaScript, CSS, dan SVG di folder yang sama.
+4. Di tab **Jumlah**, pastikan kartu **Sekolah unik** menampilkan **475** dan **Total catatan** menampilkan **3.716**.
 
-Dashboard langsung berjalan di browser tanpa instalasi, server, atau database. Peta **Wilayah** dan semua grafik bisa dipakai tanpa internet. Hanya lapisan **Jalan** yang membutuhkan koneksi.
+Dashboard berjalan langsung di browser tanpa instalasi tambahan, server, atau database. Semua grafik dan peta **Wilayah** bisa digunakan secara luring. Hanya lapisan **Jalan** yang membutuhkan internet.
+
+<details>
+<summary><strong>Unduh dengan Git dan buka di PowerShell</strong></summary>
+
+```powershell
+git clone https://github.com/mtaufik31/Visualisasi-Pendataan-Sekolah-Dasar-Kota-Bandung.git
+Set-Location Visualisasi-Pendataan-Sekolah-Dasar-Kota-Bandung
+Start-Process .\index.html
+```
+
+</details>
 
 <details>
 <summary><strong>Menjalankan lewat Laragon (opsional)</strong></summary>
 
-1. Ekstrak [EduBandung-Laragon.zip](EduBandung-Laragon.zip) dan salin folder `edubandung` ke `C:\laragon\www\` atau direktori web Laragon milikmu. Jika nama folder sudah dipakai, pilih nama lain agar berkas lama tetap aman.
+1. Buat folder `edubandung` di `C:\laragon\www\` atau direktori web Laragon milikmu. Salin **isi** folder hasil ekstraksi atau kloning ke sana. Jika nama folder sudah dipakai, pilih nama lain agar berkas lama tetap aman.
 2. Pastikan halaman utama berada di `C:\laragon\www\edubandung\index.html`.
 3. Buka Laragon dan jalankan **Apache** atau klik **Start All**. MySQL, PHP, Composer, dan npm tidak diperlukan.
 4. Buka [http://localhost/edubandung/](http://localhost/edubandung/). Sesuaikan alamat jika nama folder atau port Apache berbeda, misalnya `http://localhost:8080/edubandung/`.
-5. Pada tab **Jumlah**, cocokkan angka di empat kartu dengan tabel di atas. Pindah ke **Persentase** untuk melihat komposisi data.
 
 </details>
 
@@ -61,6 +70,8 @@ Dashboard langsung berjalan di browser tanpa instalasi, server, atau database. P
 
 ## Fitur dashboard
 
+Tab **Jumlah** menampilkan peta, peringkat wilayah, serta jumlah catatan menurut status dan semester. Tab **Persentase** menampilkan komposisi data menurut status, semester, kecamatan, dan kelurahan. Filter tetap aktif saat kamu berpindah tab.
+
 | Yang ingin kamu ketahui | Cara menemukannya |
 | --- | --- |
 | Berapa SD yang tercatat di suatu wilayah? | Di tab **Jumlah**, buka **Filter**, pilih kecamatan atau kelurahan, lalu baca kartu **Sekolah unik**. |
@@ -75,7 +86,7 @@ Pengaturan **Top N** hanya memengaruhi grafik yang kamu ubah. Pilih **Kustom** u
 
 ## Jelajahi Cicendo
 
-**Mengapa batang Cicendo menunjukkan 214, sementara kartu sekolah hanya menunjukkan 28?** Setiap sekolah bisa tercatat sekali per semester. Kartu **Sekolah unik** menghitung setiap NPSN sekali selama periode yang dipilih.
+**Berapa SD negeri dan swasta yang tercatat di Cicendo pada semester kedua 2023/2024?**
 
 1. Buka **Jumlah** dan klik **Reset**. Pada grafik **Peringkat kecamatan**, klik batang **Cicendo**.
 2. Perhatikan kartu di atas peta. Ada **28 sekolah unik** dengan **214 catatan** di **6 kelurahan** selama delapan semester.
@@ -94,7 +105,7 @@ EduBandung menyajikan hasil pengolahan tabel fakta `fakta_sekolah_dasar_bandung`
 <details>
 <summary><strong>Dari Excel dan Tableau ke dashboard web</strong></summary>
 
-Skrip `siapkan.py` di folder induk mencocokkan nama kolom dan isi setiap baris Excel `*DatasetETLClean.xlsx` dengan data di dalam paket Tableau `.twbx`. Skrip memeriksa keunikan ID dan pasangan NPSN–periode, kelengkapan baris, serta rentang koordinat sebelum menulis data dan palet warna ke `data.js`.
+Pada tahap persiapan, tim mencocokkan data hasil ETL di Excel dengan data dalam paket Tableau. Pemeriksaan mencakup kelengkapan baris, keunikan pasangan NPSN dan semester, serta rentang koordinat. Repositori ini menyertakan hasil pengolahan dan palet warna di [data.js](data.js), sehingga dashboard bisa dibuka tanpa Excel atau Tableau.
 
 | Kelompok | Kolom pada tabel sumber |
 | --- | --- |
@@ -104,7 +115,7 @@ Skrip `siapkan.py` di folder induk mencocokkan nama kolom dan isi setiap baris E
 | Ukuran | `jumlah_sekolah`, `total_sekolah`, `Total Seluruh Sekolah`, `Persentase Sekolah` |
 | Lokasi | `latitude`, `longitude` |
 
-Dari 19 kolom sumber, skrip mengambil 12 kolom untuk web. Setiap baris memiliki `jumlah_sekolah` sebesar 1 dan bobot `Persentase Sekolah` sebesar 100 dibagi jumlah baris. Diagram lingkaran membagi total bobot tiap kategori dengan total bobot kategori yang tampil.
+Dashboard menggunakan 12 dari 19 kolom sumber. Setiap baris memiliki `jumlah_sekolah` sebesar 1 dan bobot `Persentase Sekolah` sebesar 100 dibagi jumlah baris. Diagram lingkaran membagi total bobot tiap kategori dengan total bobot kategori yang tampil.
 
 </details>
 
@@ -138,18 +149,9 @@ Lapisan **Wilayah** memakai [batas Kota Bandung](https://github.com/tryfatur/geo
 
 </details>
 
-## Panduan teknis
+## Struktur repositori
 
-Website ini menggunakan HTML, CSS, JavaScript, SVG, dan Canvas. **Node.js hanya diperlukan untuk menjalankan pengujian** dari folder `Kelompok 5`.
-
-```powershell
-node uji.js
-```
-
-Jika semua pemeriksaan berhasil, terminal menampilkan `Lulus — 7 KPI, 9 visualisasi, Top N, filter dan koordinat.`
-
-<details>
-<summary><strong>Struktur berkas dan pembaruan data</strong></summary>
+EduBandung menggunakan HTML, CSS, dan JavaScript. Browser menggambar grafik dan peta dengan SVG dan Canvas.
 
 | Berkas | Fungsi |
 | --- | --- |
@@ -159,11 +161,6 @@ Jika semua pemeriksaan berhasil, terminal menampilkan `Lulus — 7 KPI, 9 visual
 | [charts.js](charts.js) | Grafik batang, *treemap*, diagram lingkaran, dan kontrol Top N |
 | [map.js](map.js) dan [bandung.js](bandung.js) | Interaksi peta, proyeksi koordinat, dan batas kota |
 | [logo.svg](logo.svg) dan [bandung-senja.svg](bandung-senja.svg) | Logo EduBandung dan ilustrasi Gedung Sate |
-| [uji.js](uji.js) | Pengujian perhitungan terhadap angka acuan |
-
-Untuk memperbarui data, jalankan `python siapkan.py` di **folder induk** yang berisi skrip, satu paket `.twbx`, dan satu berkas `*DatasetETLClean.xlsx`. Setelah validasi berhasil, salin `data.js` yang dihasilkan ke folder `Kelompok 5` dan jalankan kembali `node uji.js`. Jika periode atau isi dataset berubah, cocokkan hasilnya dengan sumber baru sebelum memperbarui angka acuan. Salin juga data yang sudah diperiksa ke folder Laragon atau buat ulang ZIP jika akan dibagikan.
-
-</details>
 
 ---
 
